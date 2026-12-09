@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRA FutureMind AI | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #092b55, #176bc1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            background: white;
+            border-radius: 22px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: #102b52;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-top: 10px;
+            margin-bottom: 35px;
+        }
+
+        .roles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .role-card {
+            text-decoration: none;
+            color: #193754;
+            border: 1px solid #e1eaf4;
+            border-radius: 18px;
+            padding: 30px 15px;
+            transition: 0.3s;
+            background: #f8fbff;
+        }
+
+        .role-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(16,43,82,0.12);
+            border-color: #176bc1;
+        }
+
+        .role-icon {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .role-card h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .role-card p {
+            font-size: 14px;
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            color: #176bc1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .demo {
+            margin-top: 25px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #fff8e7;
+            color: #805b13;
+            font-size: 13px;
+        }
+
+        .flash {
+            color: #b42318;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 700px) {
+            .roles {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">IRA FUTUREMIND AI</div>
+
+    <p class="subtitle">
+        Welcome to the Student & Parent Connect Portal
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="roles">
+
+        <a href="/login/student" class="role-card">
+            <div class="role-icon">🎓</div>
+            <h2>Student Login</h2>
+            <p>Access learning activities, tests, chess and your progress.</p>
+        </a>
+
+        <a href="/login/parent" class="role-card">
+            <div class="role-icon">👨‍👩‍👧</div>
+            <h2>Parent Login</h2>
+            <p>View your child's academic progress, attendance and feedback.</p>
+        </a>
+
+        <a href="/login/teacher" class="role-card">
+            <div class="role-icon">👩‍🏫</div>
+            <h2>Teacher Login</h2>
+            <p>Manage student records, marks, attendance and feedback.</p>
+        </a>
+
+    </div>
+
+    <div class="demo">
+        DEMONSTRATION PORTAL — Sample accounts and records are demo data.
+    </div>
+
+    <a href="/" class="back">← Back to IRA Homepage</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | IRA FutureMind AI</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #193754;
+        }
+
+        header {
+            background: linear-gradient(120deg, #092b55, #176bc1);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 { margin: 0; }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #ffffff25;
+            padding: 11px 20px;
+            border-radius: 8px;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome, .card, .section {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 15px #19375412;
+        }
+
+        .welcome h1 { color: #092b55; }
+
+        .demo {
+            display: inline-block;
+            background: #fff3d6;
+            color: #805600;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .card h3 {
+            color: #687c91;
+            font-size: 14px;
+        }
+
+        .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #176bc1;
+        }
+
+        .section {
+            margin-bottom: 22px;
+            overflow-x: auto;
+        }
+
+        .section h2 { color: #092b55; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5edf5;
+        }
+
+        th {
+            color: #176bc1;
+            background: #f5f9ff;
+        }
+
+        .empty { color: #687c91; }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #687c91;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>IRA FutureMind AI</h2>
+    <a href="/logout">Logout</a>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <span class="demo">DEMO STUDENT PORTAL</span>
+
+        <h1>
+            Welcome,
+            {{ profile.name|default(user.display_name|default('Student')) }}!
+        </h1>
+
+        <p>Welcome to your personal learning dashboard.</p>
+
+        <p>
+            <strong>Student ID:</strong>
+            {{ profile.student_code|default('—') }}
+        </p>
+
+        <p>
+            <strong>Class:</strong>
+            {{ profile.class_name|default('—') }}
+        </p>
+
+        <p>
+            <strong>Section:</strong>
+            {{ profile.section|default('—') }}
+        </p>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Average Score</h3>
+            <div class="value">{{ average|default(0) }}%</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Assessments</h3>
+            <div class="value">{{ scores|length }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Records</h3>
+            <div class="value">{{ attendance|length }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Teacher Feedback</h3>
+            <div class="value">{{ feedback|length }}</div>
+        </div>
+
+    </section>
+
+    <section class="section">
+        <h2>My Assessment Results</h2>
+
+        {% if scores %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in scores %}
+                <tr>
+                    <td>{{ item.subject|default('Assessment') }}</td>
+                    <td>{{ item.score|default(item.marks|default('—')) }}</td>
+                    <td>{{ item.created_at|default(item.date|default('—')) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">No assessment results available yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="section">
+        <h2>My Attendance</h2>
+
+        {% if attendance %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in attendance %}
+                <tr>
+                    <td>{{ item.date|default('—') }}</td>
+                    <td>{{ item.status|default('—') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">No attendance records available yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="section">
+        <h2>Teacher Feedback</h2>
+
+        {% if feedback %}
+            {% for item in feedback %}
+            <div style="padding:15px 0;border-bottom:1px solid #e5edf5;">
+                <strong>
+                    {{ item.teacher_name|default('Teacher') }}
+                </strong>
+
+                <p>
+                    {{ item.feedback|default(item.message|default(item.comments|default('Feedback'))) }}
+                </p>
+            </div>
+            {% endfor %}
+        {% else %}
+        <p class="empty">No teacher feedback available yet.</p>
+        {% endif %}
+    </section>
+
+</main>
+
+<footer>
+    IRA International School | FutureMind AI
+    <br>
+    Student Learning Portal
+</footer>
+
+</body>
+</html>

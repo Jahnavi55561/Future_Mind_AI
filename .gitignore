@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+instance/*.db
+instance/*.sqlite
+instance/*.sqlite3
+.pytest_cache/
+.vscode/
+app_backup*.py
+index_backup*.html
+script_backup*.js
+style_backup*.css

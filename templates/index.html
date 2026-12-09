@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b52">
+
+    <title>IRA International School | FutureMind AI</title>
+
+    <meta name="description"
+          content="IRA FutureMind AI — learning, creativity, innovation and future-ready education at IRA International School.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/brainboost.css') }}">
+
+    <!-- LOGIN BUTTON STYLING -->
+    <style>
+        .nav-login-wrapper {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-login-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 19px;
+            border-radius: 30px;
+            background: #ffffff;
+            color: #102b52;
+            border: 1px solid #dce6f2;
+            font-weight: 900;
+            text-decoration: none;
+            transition: 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-login-button:hover {
+            background: #102b52;
+            color: #ffffff;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .nav-login-wrapper {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+
+    <a href="#home" class="brand">
+        <div class="brand-logo">IRA</div>
+        <div class="brand-text">
+            <strong>IRA INTERNATIONAL</strong>
+            <span>SCHOOL</span>
+        </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">Our Vision</a>
+        <a href="#academics">Academics</a>
+        <a href="#activities">Activities</a>
+        <a href="#future">Future Skills</a>
+        <a href="#holistic">Holistic Growth</a>
+        <a href="#brainboost">BrainBoost Zone</a>
+        <a href="#parents">Parent Connect</a>
+        <a href="#contact">Admissions</a>
+    </nav>
+
+    <!-- NEW LOGIN BUTTON -->
+    <div class="nav-login-wrapper">
+        <a href="/login" class="nav-login-button">
+            🔐 Login
+        </a>
+    </div>
+
+    <button class="nav-ai-button" type="button" onclick="openChat()">
+        ✦ Ask IRA AI
+    </button>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle navigation">
+        ☰
+    </button>
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-background-shape shape-one"></div>
+        <div class="hero-background-shape shape-two"></div>
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                ✦ WELCOME TO IRA FUTUREMIND AI
+            </span>
+
+            <h1>
+                Every Child Has a Spark.
+                <span>Let's Make It Shine.</span>
+            </h1>
+
+            <p>
+                A world where academic learning meets creativity,
+                culture, technology and new possibilities.
+                Discover the potential in every child.
+            </p>
+
+            <div class="hero-tags">
+                <span>📚 Learn</span>
+                <span>💡 Create</span>
+                <span>🚀 Explore</span>
+                <span>🌟 Grow</span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#about" class="primary-button">
+                    Explore Our Vision →
+                </a>
+
+                <button class="outline-button"
+                        type="button"
+                        onclick="openChat()">
+                    ✨ Meet Our AI Assistant
+                </button>
+            </div>
+
+            <div class="hero-note">
+                <span class="green-dot"></span>
+                Inspiring curiosity. Building tomorrow.
+            </div>
+
+        </div>
+
+        <div class="hero-visual" id="heroVisual">
+
+            <div class="hero-image-main tilt-card">
+                <img
+                    src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1100&q=85"
+                    alt="School children learning together"
+                    fetchpriority="high"
+                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1100&q=80';"
+                >
+
+                <div class="image-overlay">
+                    <span>📚</span>
+                    <div>
+                        <h3>Learning Together</h3>
+                        <p>Knowledge opens new worlds.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image-secondary tilt-card">
+                <img
+                    src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85"
+                    alt="Educational robot"
+                    loading="lazy"
+                >
+                <div class="secondary-caption">
+                    🤖 Young Innovators
+                </div>
+            </div>
+
+            <div class="floating-label label-one">
+                ✨ Discover Every Talent
+            </div>
+
+            <div class="floating-label label-two">
+                🚀 Imagine Your Future
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SCHOOL PILLARS -->
+    <section class="pillars-section">
+
+        <a href="#academics" class="pillar-card">
+            <div class="pillar-icon blue-icon">🎓</div>
+            <h3>Academic Excellence</h3>
+            <p>Building strong foundations through meaningful learning.</p>
+            <span>Explore Academics →</span>
+        </a>
+
+        <a href="#activities" class="pillar-card">
+            <div class="pillar-icon green-icon">🎨</div>
+            <h3>Creative Development</h3>
+            <p>Discovering imagination, expression and individual talents.</p>
+            <span>Explore Activities →</span>
+        </a>
+
+        <a href="#future" class="pillar-card">
+            <div class="pillar-icon gold-icon">🤖</div>
+            <h3>Future Skills</h3>
+            <p>Exploring innovation, technology and problem-solving.</p>
+            <span>Explore Future Skills →</span>
+        </a>
+
+        <a href="#holistic" class="pillar-card">
+            <div class="pillar-icon purple-icon">🤝</div>
+            <h3>Holistic Growth</h3>
+            <p>Encouraging confidence, discipline and collaboration.</p>
+            <span>Explore Growth →</span>
+        </a>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section section" id="about">
+
+        <div class="about-image tilt-card">
+            <img
+                src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1100&q=85"
+                alt="Students learning in a classroom"
+                loading="lazy"
+            >
+            <div class="about-image-label">
+                A Journey of Learning and Discovery
+            </div>
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-label">OUR VISION</span>
+
+            <h2>
+                Beyond Textbooks.
+                <span>Building Future-Ready Minds.</span>
+            </h2>
+
+            <p>
+                Every child has unique abilities, interests and dreams.
+                We envision an educational experience where academic
+                learning, creative thinking, cultural expression and
+                modern technology work together.
+            </p>
+
+            <div class="vision-points">
+                <div>✓ Strong Academic Foundations</div>
+                <div>✓ Creative Thinking</div>
+                <div>✓ Confidence and Communication</div>
+                <div>✓ Technology and Innovation</div>
+            </div>
+
+            <a href="#future" class="primary-button">
+                Discover the Future →
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- ACADEMICS -->
+    <section class="academic-section section" id="academics">
+
+        <div class="section-heading">
+            <span class="section-label">LEARNING WITH PURPOSE</span>
+            <h2>Strong Foundations. <span>Bright Futures.</span></h2>
+            <p>
+                Encouraging curiosity, understanding and a love
+                for learning through meaningful academic experiences.
+            </p>
+        </div>
+
+        <div class="activity-grid">
+
+            <article class="activity-card tilt-card">
+                <div class="activity-content">
+                    <h3>📚 Concept-Based Learning</h3>
+                    <p>Helping students understand concepts instead of simply memorising information.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-content">
+                    <h3>🔢 Mathematical Thinking</h3>
+                    <p>Developing logical reasoning, numerical understanding and problem-solving.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-content">
+                    <h3>📖 Language Development</h3>
+                    <p>Building reading, writing, speaking and communication skills.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-content">
+                    <h3>🔬 Scientific Exploration</h3>
+                    <p>Encouraging observation, experimentation, curiosity and scientific thinking.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-content">
+                    <h3>🧩 Logical Reasoning</h3>
+                    <p>Developing analytical thinking and the ability to solve everyday challenges.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-content">
+                    <h3>🌍 Knowledge Exploration</h3>
+                    <p>Helping children discover the world through questions and meaningful learning.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- ACTIVITIES -->
+    <section class="activities-section section" id="activities">
+
+        <div class="section-heading">
+            <span class="section-label">LEARN BEYOND THE CLASSROOM</span>
+            <h2>Discover Your Child's <span>Unique Talent.</span></h2>
+            <p>
+                Learning becomes meaningful when children
+                explore, participate and experience.
+            </p>
+        </div>
+
+        <div class="activity-grid">
+
+            <article class="activity-card tilt-card">
+                <div class="activity-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=85"
+                        alt="Classical dance"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504609813442-2e5f4f3f2f6b?auto=format&fit=crop&w=800&q=85';"
+                    >
+                    <span class="activity-number">01</span>
+                </div>
+                <div class="activity-content">
+                    <h3>Classical Dance</h3>
+                    <p>Culture, rhythm, expression and confidence.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=85"
+                        alt="Martial arts training"
+                        loading="lazy"
+                    >
+                    <span class="activity-number">02</span>
+                </div>
+                <div class="activity-content">
+                    <h3>Karate</h3>
+                    <p>Discipline, strength and self-confidence.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1702143842605-d5a599320ad2?auto=format&fit=crop&w=800&q=85"
+                        alt="Ivory chess pieces on a chessboard"
+                        loading="lazy"
+                    >
+                    <span class="activity-number">03</span>
+                </div>
+                <div class="activity-content">
+                    <h3>Chess</h3>
+                    <p>Strategic thinking and problem-solving.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=85"
+                        alt="Mathematics learning materials"
+                        loading="lazy"
+                    >
+                    <span class="activity-number">04</span>
+                </div>
+                <div class="activity-content">
+                    <h3>Abacus</h3>
+                    <p>Numerical skills and concentration.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=85"
+                        alt="Students communicating"
+                        loading="lazy"
+                    >
+                    <span class="activity-number">05</span>
+                </div>
+                <div class="activity-content">
+                    <h3>Spoken English</h3>
+                    <p>Communication and presentation skills.</p>
+                </div>
+            </article>
+
+            <article class="activity-card tilt-card">
+                <div class="activity-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=85"
+                        alt="Creative arts and painting"
+                        loading="lazy"
+                    >
+                    <span class="activity-number">06</span>
+                </div>
+                <div class="activity-content">
+                    <h3>Creative Arts</h3>
+                    <p>Imagination, design and original ideas.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- FUTURE SKILLS -->
+    <section class="future-section section" id="future">
+
+        <div class="section-heading light-heading">
+            <span class="section-label">THE FUTURE STARTS HERE</span>
+            <h2>Preparing Children for <span>Tomorrow.</span></h2>
+            <p>
+                Encouraging children to explore ideas,
+                build solutions and discover emerging technologies.
+            </p>
+        </div>
+
+        <div class="future-grid">
+
+            <article class="future-card">
+                <div class="future-icon">🤖</div>
+                <h3>Robotics</h3>
+                <p>Imagine and build intelligent machines through hands-on learning.</p>
+                <span>Explore Technology →</span>
+            </article>
+
+            <article class="future-card">
+                <div class="future-icon">🧠</div>
+                <h3>Artificial Intelligence</h3>
+                <p>Discover how AI works and how it can solve everyday challenges.</p>
+                <span>Discover AI →</span>
+            </article>
+
+            <article class="future-card">
+                <div class="future-icon">💡</div>
+                <h3>Creative Thinking</h3>
+                <p>Develop original ideas and approach problems in new ways.</p>
+                <span>Think Creatively →</span>
+            </article>
+
+            <article class="future-card">
+                <div class="future-icon">🚀</div>
+                <h3>Entrepreneurship</h3>
+                <p>Explore ideas, teamwork, planning and turning concepts into projects.</p>
+                <span>Build Ideas →</span>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- HOLISTIC GROWTH -->
+    <section class="growth-section section" id="holistic">
+
+        <div class="growth-heading">
+            <span class="section-label">GROWING BEYOND ACADEMICS</span>
+            <h2>Nurturing Every Child. <span>Every Ability.</span></h2>
+            <p>
+                Supporting students in developing confidence,
+                creativity, discipline, teamwork and leadership.
+                Every child's growth matters.
+            </p>
+        </div>
+
+        <div class="growth-cards">
+
+            <article class="growth-card">
+                <span>🏆</span>
+                <h3>Achievements</h3>
+                <p>Recognising milestones, accomplishments and individual efforts.</p>
+            </article>
+
+            <article class="growth-card">
+                <span>🎯</span>
+                <h3>Skill Development</h3>
+                <p>Celebrating learning, new abilities and personal progress.</p>
+            </article>
+
+            <article class="growth-card">
+                <span>🌟</span>
+                <h3>Talent Recognition</h3>
+                <p>Giving every child's strengths an opportunity to shine.</p>
+            </article>
+
+            <article class="growth-card">
+                <span>💪</span>
+                <h3>Physical Development</h3>
+                <p>Encouraging fitness, coordination, sportsmanship and healthy habits.</p>
+            </article>
+
+            <article class="growth-card">
+                <span>❤️</span>
+                <h3>Emotional Development</h3>
+                <p>Building self-awareness, confidence, empathy and positive relationships.</p>
+            </article>
+
+            <article class="growth-card">
+                <span>🤝</span>
+                <h3>Social Skills & Leadership</h3>
+                <p>Encouraging teamwork, communication, responsibility and collaboration.</p>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- BRAINBOOST ZONE -->
+    <section class="brainboost-section section" id="brainboost">
+
+        <div class="section-heading">
+            <span class="section-label">✦ IRA FUTUREMIND LEARNING LAB</span>
+            <h2>Welcome to <span>BrainBoost Zone.</span></h2>
+            <p>
+                Learn through games, practise communication,
+                challenge your thinking and track your progress.
+            </p>
+        </div>
+
+        <div class="brainboost-intro">
+            <div>
+                <span class="brainboost-tag">THINK • PLAY • LEARN • IMPROVE</span>
+                <h3>Every Challenge Makes You Stronger!</h3>
+                <p>
+                    BrainBoost Zone brings together interactive learning,
+                    practice tests, verbal ability, speaking activities
+                    and student progress in one place.
+                </p>
+            </div>
+            <div class="brainboost-symbol">🧠</div>
+        </div>
+
+
+        <!-- STUDENT PROFILE -->
+        <div class="brainboost-student-panel">
+
+            <h3>👋 Student Learning Profile</h3>
+            <p>
+                Enter a demo student name and select the learning group
+                to begin your activities.
+            </p>
+
+            <div class="brainboost-form-row">
+
+                <input
+                    type="text"
+                    id="bbStudentName"
+                    placeholder="Enter student name"
+                    maxlength="80"
+                    autocomplete="off"
+                >
+
+                <select id="bbStudentGroup">
+                    <option value="primary">Primary Group</option>
+                    <option value="middle">Middle School Group</option>
+                </select>
+
+                <button type="button"
+                        class="brainboost-button"
+                        id="bbStartButton">
+                    Start Learning
+                </button>
+
+            </div>
+
+            <p id="bbStudentStatus" role="status" aria-live="polite"></p>
+        </div>
+
+
+        <!-- BRAINBOOST ACTIVITY CARDS -->
+        <div class="brainboost-grid">
+
+            <!-- BRAIN GAMES -->
+            <article class="brainboost-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=800&q=85"
+                    alt="Brain games and puzzles"
+                    loading="lazy"
+                >
+
+                <div class="brainboost-card-content">
+                    <div class="brainboost-icon">🎮</div>
+                    <h3>Brain Games</h3>
+                    <p>
+                        Improve memory, concentration, quick maths,
+                        logical thinking and verbal reasoning through
+                        fun challenges.
+                    </p>
+                    <button class="brainboost-button"
+                            type="button"
+                            data-bb-action="games">
+                        Play Brain Games →
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- CHESS AI -->
+            <article class="brainboost-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1702143842605-d5a599320ad2?auto=format&fit=crop&w=800&q=85"
+                    alt="Ivory chess pieces on a chessboard"
+                    loading="lazy"
+                >
+
+                <div class="brainboost-card-content">
+                    <div class="brainboost-icon">♟️</div>
+                    <h3>Chess AI</h3>
+                    <p>
+                        Play chess against a computer opponent powered
+                        by Stockfish. Develop strategy, concentration
+                        and decision-making skills.
+                    </p>
+                    <button class="brainboost-button"
+                            type="button"
+                            data-bb-action="chess">
+                        Play Against Chess AI →
+                    </button>
+                    <small>
+                        Choose your difficulty and challenge the computer!
+                    </small>
+                </div>
+
+            </article>
+
+
+            <!-- SPEAKING -->
+            <article class="brainboost-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=85"
+                    alt="Students practising communication"
+                    loading="lazy"
+                >
+
+                <div class="brainboost-card-content">
+                    <div class="brainboost-icon">🎤</div>
+                    <h3>Speaking & Verbal Practice</h3>
+                    <p>
+                        Practise English speaking, vocabulary,
+                        sentence formation, verbal ability and
+                        topic-based communication.
+                    </p>
+                    <button class="brainboost-button"
+                            type="button"
+                            data-bb-action="speaking">
+                        Start Speaking →
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ONLINE TESTS -->
+            <article class="brainboost-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=85"
+                    alt="Student writing a test"
+                    loading="lazy"
+                >
+
+                <div class="brainboost-card-content">
+                    <div class="brainboost-icon">📝</div>
+                    <h3>Practice Tests</h3>
+                    <p>
+                        Test your knowledge in Mathematics, Science,
+                        English, General Knowledge and Verbal Ability.
+                    </p>
+                    <button class="brainboost-button"
+                            type="button"
+                            data-bb-action="tests">
+                        Take a Test →
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- STUDENT PROGRESS -->
+            <article class="brainboost-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=85"
+                    alt="Students learning together"
+                    loading="lazy"
+                >
+
+                <div class="brainboost-card-content">
+                    <div class="brainboost-icon">📊</div>
+                    <h3>Student Progress</h3>
+                    <p>
+                        View saved activity scores, practice history,
+                        performance and areas that need improvement.
+                    </p>
+                    <button class="brainboost-button"
+                            type="button"
+                            data-bb-action="progress">
+                        View My Progress →
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- TEACHER FEEDBACK -->
+            <article class="brainboost-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=85"
+                    alt="Teacher supporting students"
+                    loading="lazy"
+                >
+
+                <div class="brainboost-card-content">
+                    <div class="brainboost-icon">👩‍🏫</div>
+                    <h3>Teacher Feedback</h3>
+                    <p>
+                        Record constructive feedback about academics,
+                        communication, creativity, discipline
+                        and participation.
+                    </p>
+                    <button class="brainboost-button"
+                            type="button"
+                            data-bb-action="feedback">
+                        Teacher Feedback →
+                    </button>
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- ACTIVITY WORKSPACE -->
+        <div class="brainboost-workspace"
+             id="bbWorkspace"
+             hidden>
+
+            <div class="brainboost-workspace-heading">
+                <h3 id="bbWorkspaceTitle">BrainBoost Activity</h3>
+                <button type="button" id="bbCloseWorkspace">
+                    ✕ Close
+                </button>
+            </div>
+
+            <div id="bbWorkspaceContent"></div>
+
+            <p id="bbActivityStatus"
+               role="status"
+               aria-live="polite"></p>
+        </div>
+
+
+        <div class="brainboost-notice">
+            <strong>Learning and privacy notice:</strong>
+            This is a demonstration learning area. Speaking practice
+            uses browser speech recognition when supported. Its
+            transcript-based score is an estimate, not a formal
+            pronunciation assessment. Use test student data until
+            school-approved student access, parent consent and
+            teacher/parent permissions are implemented.
+        </div>
+
+    </section>
+
+
+    <!-- PARENTS AND TEACHERS -->
+    <section class="parent-section section" id="parents">
+
+        <div class="parent-content">
+
+            <span class="section-label">A CONNECTED LEARNING COMMUNITY</span>
+
+            <h2>
+                Parents and Teachers.
+                <span>Growing Together.</span>
+            </h2>
+
+            <p>
+                A connected school community helps children grow.
+                The proposed Parent and Teacher Connect experience
+                could bring learning updates, feedback and communication
+                into one place, subject to school approval.
+            </p>
+
+            <div class="parent-features">
+
+                <div class="parent-feature">
+                    <span>📊</span>
+                    <div>
+                        <h3>Student Progress</h3>
+                        <p>Track learning milestones and achievements.</p>
+                    </div>
+                </div>
+
+                <div class="parent-feature">
+                    <span>👩‍🏫</span>
+                    <div>
+                        <h3>Teacher Feedback</h3>
+                        <p>Encourage constructive teacher feedback.</p>
+                    </div>
+                </div>
+
+                <div class="parent-feature">
+                    <span>💬</span>
+                    <div>
+                        <h3>Parent Communication</h3>
+                        <p>Support meaningful school-parent communication.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="parent-visual">
+            <div class="parent-visual-icon">🤝</div>
+            <h3>One Community.</h3>
+            <h3>One Learning Journey.</h3>
+            <p>Every Child. Every Achievement. Every Step Forward.</p>
+            <div class="parent-mini-icons">👨‍👩‍👧　👩‍🏫　📚　🏆</div>
+        </div>
+
+    </section>
+
+
+    <!-- ADMISSION ENQUIRY -->
+    <section class="contact-section section" id="contact">
+
+        <div class="section-heading">
+            <span class="section-label">LET'S CONNECT</span>
+            <h2>Begin Your Child's <span>Journey With Us.</span></h2>
+            <p>Interested in IRA International School? Send an enquiry.</p>
+        </div>
+
+        <form class="enquiry-form" id="enquiryForm">
+
+            <div class="form-row">
+                <input
+                    type="text"
+                    name="parent_name"
+                    placeholder="Parent's Name"
+                    maxlength="100"
+                    autocomplete="name"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Contact Number"
+                    maxlength="20"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <select name="class_name" required>
+                <option value="">Select Interested Class</option>
+                <option value="Pre-Primary">Pre-Primary</option>
+                <option value="Primary">Primary</option>
+                <option value="Middle School">Middle School</option>
+                <option value="Other">Other / Not Sure</option>
+            </select>
+
+            <textarea
+                name="message"
+                placeholder="Your message (optional)"
+                maxlength="1000"
+            ></textarea>
+
+            <button type="submit" class="primary-button">
+                Submit Enquiry →
+            </button>
+
+            <p id="enquiryStatus" role="status" aria-live="polite"></p>
+
+            <small>
+                Your details are submitted to this website's demonstration
+                enquiry system. Obtain school approval and provide an
+                appropriate privacy notice before collecting real parent data.
+            </small>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-brand">
+        <div class="brand-logo">IRA</div>
+        <div>
+            <h2>IRA FUTUREMIND AI</h2>
+            <p>Inspiring Curiosity. Building Tomorrow.</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>IRA International School · Hukumpeta, Rajahmundry</p>
+        <p>Education • Creativity • Innovation</p>
+        <p class="demo-note">
+            Demonstration website. School information and proposed
+            programmes require official verification.
+        </p>
+    </div>
+
+</footer>
+
+
+<!-- FLOATING AI ASSISTANT -->
+<button
+    class="chat-launcher"
+    id="chatLauncher"
+    type="button"
+    onclick="toggleChat()"
+    aria-label="Open IRA AI assistant">
+    ✦
+</button>
+
+
+<div class="chat-window" id="chatWindow">
+
+    <div class="chat-header">
+
+        <div class="chat-brand">
+            <div class="chat-avatar">IRA</div>
+            <div>
+                <strong>IRA FUTUREMIND AI</strong>
+                <span><i></i> School Assistant</span>
+            </div>
+        </div>
+
+        <button
+            type="button"
+            onclick="toggleChat()"
+            aria-label="Close chat">
+            ×
+        </button>
+
+    </div>
+
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="bot-message">
+            Hello! 👋 Welcome to IRA International School.
+            <br><br>
+            I'm your IRA FUTUREMIND AI assistant.
+            Ask me about school information, activities,
+            future skills or admissions!
+        </div>
+    </div>
+
+    <div class="quick-questions">
+
+        <button type="button"
+                onclick="quickAsk('Tell me about admissions')">
+            Admissions
+        </button>
+
+        <button type="button"
+                onclick="quickAsk('Tell me about activities')">
+            Activities
+        </button>
+
+        <button type="button"
+                onclick="quickAsk('Tell me about robotics')">
+            Robotics
+        </button>
+
+    </div>
+
+    <form class="chat-input" id="chatForm">
+
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask IRA AI anything..."
+            maxlength="1000"
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit" aria-label="Send message">➤</button>
+
+    </form>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<!-- CHESS RULES LIBRARY: MUST LOAD BEFORE BRAINBOOST -->
+<script src="{{ url_for('static', filename='js/chess.min.js') }}"></script>
+
+<!-- BRAINBOOST AND STOCKFISH INTEGRATION -->
+<script src="{{ url_for('static', filename='js/brainboost.js') }}"></script>
+
+</body>
+</html>

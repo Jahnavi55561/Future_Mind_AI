@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Login | IRA FutureMind AI</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #092b55, #176bc1);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px #0004;
+        }
+
+        h1 {
+            color: #092b55;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #687c91;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #193754;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd8e5;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 8px;
+            background: #176bc1;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #092b55; }
+
+        .demo {
+            margin-top: 22px;
+            padding: 15px;
+            background: #eaf4ff;
+            color: #193754;
+            border-radius: 9px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .flash {
+            color: #c62828;
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        a {
+            color: #176bc1;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <h1>Parent Login</h1>
+
+    <p class="subtitle">
+        Monitor your child's learning journey
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Parent Username / Email</label>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter your username"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button type="submit">Login as Parent</button>
+
+    </form>
+
+    <div class="demo">
+        <strong>DEMO PARENT ACCOUNT</strong><br>
+        Username: parent1@ira.demo<br>
+        Password: Parent@123
+    </div>
+
+    <div class="links">
+        <a href="/login">← Back to role selection</a>
+    </div>
+
+</div>
+
+</body>
+</html>

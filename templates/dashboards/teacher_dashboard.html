@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | IRA FutureMind AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f6fb;
+            color: #193754;
+        }
+
+        header {
+            background: #092b55;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #176bc1;
+            padding: 10px 18px;
+            border-radius: 7px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #092b55;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #687c91;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-card p {
+            color: #687c91;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: #176bc1;
+            font-size: 30px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            color: #092b55;
+            margin-bottom: 18px;
+        }
+
+        .student-card {
+            border: 1px solid #e0e8f1;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .student-card h3 {
+            color: #176bc1;
+            margin-bottom: 10px;
+        }
+
+        .student-card p {
+            margin: 6px 0;
+            color: #52677e;
+        }
+
+        .empty {
+            padding: 18px;
+            background: #eaf4ff;
+            border-radius: 8px;
+            color: #52677e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #687c91;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>IRA FutureMind AI | Teacher Portal</h2>
+    <a href="/logout">Logout</a>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome, {{ user.display_name|default('Demo Teacher') }}!</h1>
+        <p>
+            Manage student performance, attendance and academic progress.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Students</p>
+            <h2>{{ students|length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Teacher Portal</p>
+            <h2>Active</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Academic Year</p>
+            <h2>2026–27</h2>
+        </div>
+
+    </section>
+
+    <section class="section">
+        <h2>Student Records</h2>
+
+        {% if students %}
+
+            {% for student in students %}
+
+                <div class="student-card">
+
+                    <h3>
+                        {{ student.profile.name|default('Student') }}
+                    </h3>
+
+                    <p>
+                        <strong>Student ID:</strong>
+                        {{ student.profile.student_code|default('—') }}
+                    </p>
+
+                    <p>
+                        <strong>Class:</strong>
+                        {{ student.profile.class_name|default('—') }}
+                    </p>
+
+                    <p>
+                        <strong>Section:</strong>
+                        {{ student.profile.section|default('—') }}
+                    </p>
+
+                    <p>
+                        <strong>Average Score:</strong>
+                        {{ student.average|default(0) }}%
+                    </p>
+
+                    <p>
+                        <strong>Assessments:</strong>
+                        {{ student.scores|length }}
+                    </p>
+
+                    <p>
+                        <strong>Attendance Records:</strong>
+                        {{ student.attendance|length }}
+                    </p>
+
+                    <p>
+                        <strong>Teacher Feedback:</strong>
+                        {{ student.feedback|length }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No student records are available yet.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    IRA International School | FutureMind AI
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard | IRA FutureMind AI</title>
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #193754;
+        }
+        header {
+            background: linear-gradient(120deg, #092b55, #176bc1);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        header h2 { margin: 0; }
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #ffffff25;
+            padding: 11px 20px;
+            border-radius: 8px;
+        }
+        main { max-width: 1150px; margin: 30px auto; padding: 0 20px; }
+        .welcome, .card, .section {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 15px #19375412;
+        }
+        .welcome h1 { color: #092b55; }
+        .demo {
+            display: inline-block;
+            background: #fff3d6;
+            color: #805600;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin: 22px 0;
+        }
+        .card h3 { color: #687c91; font-size: 14px; }
+        .value { font-size: 27px; font-weight: bold; color: #176bc1; }
+        .section { margin-bottom: 22px; overflow-x: auto; }
+        .section h2 { color: #092b55; }
+        table { width: 100%; border-collapse: collapse; min-width: 450px; }
+        th, td { padding: 13px; text-align: left; border-bottom: 1px solid #e5edf5; }
+        th { color: #176bc1; background: #f5f9ff; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccd8e5;
+            border-radius: 8px;
+        }
+        button {
+            background: #176bc1;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+        .empty { color: #687c91; }
+        .message { margin-top: 12px; font-weight: bold; }
+        .child { margin-top: 22px; }
+        footer { text-align: center; padding: 25px; color: #687c91; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>IRA FutureMind AI</h2>
+    <a href="/logout">Logout</a>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <span class="demo">DEMO PARENT PORTAL</span>
+        <h1>Welcome, {{ user.display_name|default('Parent') }}!</h1>
+        <p>Monitor your child's academic progress, attendance and teacher feedback.</p>
+    </section>
+
+    {% if children %}
+        {% for child in children %}
+        <section class="child">
+
+            <div class="section">
+                <h2>{{ child.profile.name }}</h2>
+                <p>
+                    <strong>Student ID:</strong>
+                    {{ child.profile.student_code }}
+                </p>
+                <p>
+                    <strong>Class:</strong>
+                    {{ child.profile.class_name|default('—') }}
+                </p>
+                <p>
+                    <strong>Section:</strong>
+                    {{ child.profile.section|default('—') }}
+                </p>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Average Score</h3>
+                    <div class="value">{{ child.average|default(0) }}%</div>
+                </div>
+                <div class="card">
+                    <h3>Assessments</h3>
+                    <div class="value">{{ child.scores|length }}</div>
+                </div>
+                <div class="card">
+                    <h3>Attendance Records</h3>
+                    <div class="value">{{ child.attendance|length }}</div>
+                </div>
+                <div class="card">
+                    <h3>Teacher Feedback</h3>
+                    <div class="value">{{ child.feedback|length }}</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Academic Performance</h2>
+                {% if child.scores %}
+                <table>
+                    <tr><th>Subject</th><th>Score</th><th>Date</th></tr>
+                    {% for item in child.scores %}
+                    <tr>
+                        <td>{{ item.subject|default('Assessment') }}</td>
+                        <td>{{ item.score|default(item.marks|default('—')) }}</td>
+                        <td>{{ item.created_at|default(item.date|default('—')) }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+                {% else %}
+                <p class="empty">No assessment records available.</p>
+                {% endif %}
+            </div>
+
+            <div class="section">
+                <h2>Attendance</h2>
+                {% if child.attendance %}
+                <table>
+                    <tr><th>Date</th><th>Status</th></tr>
+                    {% for item in child.attendance %}
+                    <tr>
+                        <td>{{ item.date|default('—') }}</td>
+                        <td>{{ item.status|default('—') }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+                {% else %}
+                <p class="empty">No attendance records available.</p>
+                {% endif %}
+            </div>
+
+            <div class="section">
+                <h2>Teacher Feedback</h2>
+                {% if child.feedback %}
+                    {% for item in child.feedback %}
+                    <p>
+                        <strong>{{ item.teacher_name|default('Teacher') }}</strong><br>
+                        {{ item.feedback|default(item.message|default(item.comments|default('Feedback'))) }}
+                    </p>
+                    {% endfor %}
+                {% else %}
+                <p class="empty">No teacher feedback available.</p>
+                {% endif %}
+            </div>
+
+        </section>
+        {% endfor %}
+    {% else %}
+        <section class="section">
+            <h2>No Student Linked</h2>
+            <p>Use the student details below to connect your child's account.</p>
+        </section>
+    {% endif %}
+
+    <section class="section">
+        <h2>Connect Another Student</h2>
+        <p>Enter the student ID and link code provided by the school.</p>
+
+        <form id="linkForm">
+            <label>Student ID</label>
+            <input type="text" id="student_code" placeholder="Example: IRA1002" required>
+
+            <label>Student Link Code</label>
+            <input type="text" id="link_code" placeholder="Enter link code" required>
+
+            <button type="submit">Connect Student</button>
+        </form>
+
+        <div id="linkMessage" class="message"></div>
+    </section>
+
+</main>
+
+<footer>IRA International School | FutureMind AI</footer>
+
+<script>
+document.getElementById("linkForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const student_code = document.getElementById("student_code").value.trim();
+    const link_code = document.getElementById("link_code").value.trim();
+    const message = document.getElementById("linkMessage");
+
+    try {
+        const response = await fetch("/api/parent/link-student", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ student_code, link_code })
+        });
+
+        const result = await response.json();
+        message.textContent = result.message || result.error || "Request completed.";
+
+        if (response.ok) {
+            message.style.color = "green";
+            setTimeout(() => location.reload(), 1000);
+        } else {
+            message.style.color = "red";
+        }
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = "Unable to connect. Please try again.";
+    }
+});
+</script>
+
+</body>
+</html>
+
