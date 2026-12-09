@@ -8,7 +8,7 @@
 <p align="center">
   A smart digital school ecosystem designed to connect students, parents, and teachers through academic management, interactive learning, and AI-powered educational experiences.
 </p>
-
+https://future-mind-ai.onrender.com
 ---
 
 ## 📌 Table of Contents
